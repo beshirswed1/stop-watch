@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>stopwatch</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+        h1 {
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+            color: #3232ffb0;
+            background-color: #343462b0;
+            font-weight: bold;
+            text-transform: uppercase;
+            padding: 10px;
+            border-radius: 10px;
+            backdrop-filter: blur(5px);
+            font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+            font-size: 3em;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+            flex-basis: auto;
+            nav-down: auto;
+            
+            margin-bottom: 20px;
+        }
+        #stopwatch {
+            font-size: 2em;
+        }
+        button {
+            font-size: 1em;
+            margin: 5px;
+            padding: 10px 20px;
+        }
+        #time {
+            display: block;
+            margin-bottom: 20px;
+            font-size: 2em;
+            font-weight: bold;
+            font-family:monospace,sans-serif,serif;
+            letter-spacing: 0.1em;
+            user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            -o-user-select: none;
+            cursor: default;
+            width: 13ch;
+            margin-left: auto;
+            margin-right: auto;
+            background-color: #f0f0f0;
+            border-radius: 5px;
+            padding: 10px;
+            box-shadow: 0 0 5px rgba(0,0,0,0.1);
+            color: #333;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+            transition: background-color 0.3s, color 0.3s;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+        #time:hover {
+            background-color: #e0e0e0;
+            color: #000;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+            scale: 1.05;
+            transition: background-color 0.3s, color 0.3s, transform 0.3s;
+            cursor: pointer;
+            user-select: text;
+            transition: all 0.3s ease;
+            will-change: background-color, color, transform;
+            backdrop-filter: blur(5px);
+        }
+        .button {    
+            align-self: auto;
+            background-color: chartreuse;
+            scroll-padding-top: 50px;
+            font-size: 1em;
+            margin: 5px;
+            padding: 10px 20px;
+            margin: 0 10px;
+            background-color: #f9f9f9;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: background-color 0.3s, box-shadow 0.3s;
+        }
+        button:hover {
+            background-color: #ddd;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            backdrop-filter: blur(5px);
+            border: 1px dashed #000;
+        }
+    </style>
+</head>
+<body>
+    <h1>Stop-watch</h1>
+    <div id="stopwatch">
+        <span id="time">00:00:00:00</span>
+        <button id="start" class="button">Start</button>
+        <button id="stop" class="button">Stop</button>
+        <button id="reset" class="button">Reset</button>
+    </div>
+    <script>
+        let startTime, updatedTime, difference, timerInterval;
+        let running = false;
+
+        function updateTime() {
+            updatedTime = new Date().getTime();
+            difference = updatedTime - startTime;
+
+            let hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            let minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+            let seconds = Math.floor((difference % (1000 * 60)) / 1000);
+            let milliseconds = Math.floor((difference % 1000) / 10);
+
+            hours = (hours < 10) ? "0" + hours : hours;
+            minutes = (minutes < 10) ? "0" + minutes : minutes;
+            seconds = (seconds < 10) ? "0" + seconds : seconds;
+            milliseconds = (milliseconds < 10) ? "0" + milliseconds : milliseconds;
+
+            document.getElementById('time').innerText = `${hours}:${minutes}:${seconds}:${milliseconds}`;
+        }
+
+        document.getElementById('start').addEventListener('click', function() {
+            if (!running) {
+                startTime = new Date().getTime() - (difference || 0);
+                timerInterval = setInterval(updateTime, 10);
+                running = true;
+            }
+        });
+
+        document.getElementById('stop').addEventListener('click', function() {
+            if (running) {
+                clearInterval(timerInterval);
+                running = false;
+            }
+        });
+
+        document.getElementById('reset').addEventListener('click', function() {
+            clearInterval(timerInterval);
+            running = false;
+            difference = 0;
+            document.getElementById('time').innerText = "00:00:00:00";
+        });
+    </script>
+</body>
+</html>
